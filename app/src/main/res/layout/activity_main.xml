@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -8,7 +9,7 @@
     android:background="#FFF3E0">
 
     <TextView
-        android:id="@+id/question_text"
+        android:id="@+id/question_text_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/question_text"
@@ -16,36 +17,35 @@
         android:textStyle="bold"
         android:textColor="#6200EE"
         android:gravity="center"
-        android:layout_marginBottom="24dp" />
+        android:padding="24dp"
+        android:layout_marginBottom="20dp" />
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="20dp">
+        android:layout_marginBottom="16dp">
 
         <Button
-            android:id="@+id/true_button"
+            android:id="@+id/prev_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/true_button"
-            android:layout_margin="8dp" />
+            android:layout_margin="8dp"
+            android:drawableLeft="@drawable/arrow_left"
+            android:drawablePadding="8dp"
+            android:text="@string/prev_button"
+            android:textSize="18sp" />
 
         <Button
-            android:id="@+id/false_button"
+            android:id="@+id/next_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/false_button"
+            android:text="@string/next_button"
+            android:drawableRight="@drawable/arrow_right"
+            android:drawablePadding="8dp"
+            android:textSize="18sp"
             android:layout_margin="8dp" />
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/language_label"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -53,17 +53,19 @@
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/ru_button"
+            android:id="@+id/true_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/russian_button"
+            android:text="@string/true_button"
+            android:textSize="18sp"
             android:layout_margin="8dp" />
 
         <Button
-            android:id="@+id/en_button"
+            android:id="@+id/false_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/english_button"
+            android:text="@string/false_button"
+            android:textSize="18sp"
             android:layout_margin="8dp" />
     </LinearLayout>
 
