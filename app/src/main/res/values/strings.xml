@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidQuest</string>
+    <string name="question_text">ОС Android основана на ядре Linux?</string>
+    <string name="true_button">Да</string>
+    <string name="false_button">Нет</string>
+    <string name="correct_toast">Верно!</string>
+    <string name="incorrect_toast">Неверно!</string>
+    <string name="language_label">Выбор языка</string>
+    <string name="russian_button">Русский</string>
+    <string name="english_button">English</string>
+</resources>
