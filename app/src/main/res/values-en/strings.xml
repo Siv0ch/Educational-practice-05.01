@@ -1,22 +1,26 @@
 <resources>
     <string name="app_name">DroidQuest</string>
+    <string name="title_activity_deceit">Cheat</string>
 
-    <string name="question_text">Android OS is based on Linux kernel</string>
-    <string name="question_2">Android is developed by Microsoft</string>
-    <string name="question_3">First version of Android was released in 2008</string>
-    <string name="question_4">Android apps are written in Java/Kotlin</string>
-    <string name="question_5">Android uses FAT32 file system</string>
-    <string name="question_6">Android was created by Google</string>
-    <string name="question_7">The first Android version was called Alpha</string>
-    <string name="question_8">Android uses the Dalvik virtual machine</string>
-    <string name="question_9">The latest Android version is called Android 15</string>
-    <string name="question_10">Android apps can only be written in Java</string>
+    <string name="question_oceans">Is the Pacific Ocean larger than the Atlantic Ocean?</string>
+    <string name="question_mideast">Is the Middle East located in South America?</string>
+    <string name="question_africa">Is Africa the smallest part of the world?</string>
+    <string name="question_americas">Do North and South America form the New World?</string>
+    <string name="question_asia">Is Asia the largest continent by area?</string>
+    <string name="question_manifest">Does AndroidManifest.xml provide the system with basic information about the application?</string>
 
-    <string name="true_button">Yes</string>
-    <string name="false_button">No</string>
+    <string name="true_button">True</string>
+    <string name="false_button">False</string>
     <string name="next_button">Next</string>
-    <string name="prev_button">Back</string>
+    <string name="back_button">Back</string>
+    <string name="deceit_button">Cheat!</string>
+    <string name="show_answer_button">Show Answer</string>
+    <string name="warning_text">Are you sure you want to see the correct answer?</string>
 
     <string name="correct_toast">Correct!</string>
     <string name="incorrect_toast">Incorrect!</string>
+    <string name="judgment_toast">Cheating is wrong.</string>
+    <string name="api_level_text">Device API level: %1$d</string>
+    <string name="answer_true">True</string>
+    <string name="answer_false">False</string>
 </resources>
