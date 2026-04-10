@@ -1,6 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
     <style name="Theme.BookDepository" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimary">@color/accentColor</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
         <item name="colorOnPrimary">@color/white</item>
 
@@ -10,5 +11,21 @@
 
         <item name="android:statusBarColor" tools:targetApi="l">@color/purple_700</item>
         <item name="android:windowBackground">@color/screenBackground</item>
+
+        <!-- Стиль для CheckBox -->
+        <item name="checkboxStyle">@style/Widget.App.CheckBox</item>
     </style>
+
+    <!-- Стиль для CheckBox -->
+    <style name="Widget.App.CheckBox" parent="Widget.MaterialComponents.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/accentColor</item>
+    </style>
+
+    <!-- Тема для CheckBox -->
+    <style name="CheckBoxTheme">
+        <item name="colorAccent">@color/accentColor</item>
+        <item name="colorControlActivated">@color/accentColor</item>
+        <item name="colorControlNormal">@color/secondaryText</item>
+    </style>
+
 </resources>

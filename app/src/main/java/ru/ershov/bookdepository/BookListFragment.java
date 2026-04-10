@@ -1,28 +1,30 @@
 package ru.ershov.bookdepository;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Locale;
 
 public class BookListFragment extends Fragment {
 
     private RecyclerView mBookRecyclerView;
+    private BookAdapter mAdapter;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-
         View view = inflater.inflate(R.layout.fragment_book_list, container, false);
 
         mBookRecyclerView = view.findViewById(R.id.book_recycler_view);
@@ -33,16 +35,26 @@ public class BookListFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateUI();
+    }
+
     private void updateUI() {
         BookLab bookLab = BookLab.get(requireActivity());
         List<Book> books = bookLab.getBooks();
 
-        BookAdapter mAdapter = new BookAdapter(books);
-        mBookRecyclerView.setAdapter(mAdapter);
+        if (mAdapter == null) {
+            mAdapter = new BookAdapter(books);
+            mBookRecyclerView.setAdapter(mAdapter);
+        } else {
+            mAdapter.setBooks(books);
+            mAdapter.notifyDataSetChanged();
+        }
     }
 
     private class BookHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
-
         private Book mBook;
         private final TextView mTitleTextView;
         private final TextView mDateTextView;
@@ -51,47 +63,53 @@ public class BookListFragment extends Fragment {
         public BookHolder(LayoutInflater inflater, ViewGroup parent) {
             super(inflater.inflate(R.layout.list_item_book, parent, false));
 
-            itemView.setOnClickListener(this);
-
             mTitleTextView = itemView.findViewById(R.id.list_item_book_title_text_view);
             mDateTextView = itemView.findViewById(R.id.list_item_book_date_text_view);
             mReadedCheckBox = itemView.findViewById(R.id.list_item_book_readed_check_box);
+
+            itemView.setOnClickListener(this);
         }
 
-        public void bindBook(Book book) {
+        public void bind(Book book) {
             mBook = book;
             mTitleTextView.setText(mBook.getTitle());
-            mDateTextView.setText(mBook.getDate().toString());
+
+            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", new Locale("ru"));
+            mDateTextView.setText(sdf.format(mBook.getDate()));
+
             mReadedCheckBox.setChecked(mBook.isReaded());
+            mReadedCheckBox.setEnabled(false);
         }
 
         @Override
         public void onClick(View v) {
-            Toast.makeText(getActivity(),
-                    mBook.getTitle() + " clicked!",
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = BookActivity.newIntent(requireActivity(), mBook.getId());
+            startActivity(intent);
         }
     }
 
     private class BookAdapter extends RecyclerView.Adapter<BookHolder> {
-
-        private final List<Book> mBooks;
+        private List<Book> mBooks;
 
         public BookAdapter(List<Book> books) {
+            mBooks = books;
+        }
+
+        public void setBooks(List<Book> books) {
             mBooks = books;
         }
 
         @NonNull
         @Override
         public BookHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            LayoutInflater layoutInflater = LayoutInflater.from(getActivity());
-            return new BookHolder(layoutInflater, parent);
+            LayoutInflater inflater = LayoutInflater.from(getActivity());
+            return new BookHolder(inflater, parent);
         }
 
         @Override
         public void onBindViewHolder(@NonNull BookHolder holder, int position) {
             Book book = mBooks.get(position);
-            holder.bindBook(book);
+            holder.bind(book);
         }
 
         @Override

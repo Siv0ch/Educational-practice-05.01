@@ -7,21 +7,26 @@ import java.util.List;
 import java.util.UUID;
 
 public class BookLab {
-
     private static BookLab sBookLab;
-
     private final List<Book> mBooks;
 
     public static BookLab get(Context context) {
         if (sBookLab == null) {
-            sBookLab = new BookLab(context);
+            synchronized (BookLab.class) {
+                if (sBookLab == null) {
+                    sBookLab = new BookLab(context.getApplicationContext());
+                }
+            }
         }
         return sBookLab;
     }
 
     private BookLab(Context context) {
         mBooks = new ArrayList<>();
+        generateSampleBooks();
+    }
 
+    private void generateSampleBooks() {
         for (int i = 0; i < 100; i++) {
             Book book = new Book();
             book.setTitle("Book #" + i);

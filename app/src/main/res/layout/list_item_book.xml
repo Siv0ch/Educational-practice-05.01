@@ -6,7 +6,8 @@
     android:paddingStart="12dp"
     android:paddingTop="8dp"
     android:paddingEnd="12dp"
-    android:paddingBottom="8dp">
+    android:paddingBottom="8dp"
+    android:background="@color/screenBackground">
 
     <CheckBox
         android:id="@+id/list_item_book_readed_check_box"
@@ -15,7 +16,9 @@
         android:layout_alignParentEnd="true"
         android:padding="4dp"
         android:clickable="false"
-        android:focusable="false" />
+        android:focusable="false"
+        android:buttonTint="@color/accentColor"
+        android:theme="@style/CheckBoxTheme" />
 
     <TextView
         android:id="@+id/list_item_book_title_text_view"
@@ -36,6 +39,6 @@
         android:layout_toStartOf="@id/list_item_book_readed_check_box"
         android:textColor="@color/secondaryText"
         android:padding="4dp"
-        tools:text="Mon Apr 07 10:00:00 GMT+03:00 2026" />
+        tools:text="01.01.2024 14:30" />
 
 </RelativeLayout>
