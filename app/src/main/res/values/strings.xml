@@ -2,4 +2,7 @@
     <string name="app_name">BookDepository</string>
     <string name="book_title_hint">Введите название книги</string>
     <string name="book_screen_title">Карточка книги</string>
+    <string name="book_readed_label">Прочитана?</string>
+    <string name="book_date_label">Дата начала прочтения:</string>
+    <string name="date_picker_title">Дата начала прочтения:</string>
 </resources>

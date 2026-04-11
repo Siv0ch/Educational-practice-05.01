@@ -74,7 +74,7 @@ public class BookListFragment extends Fragment {
             mBook = book;
             mTitleTextView.setText(mBook.getTitle());
 
-            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", new Locale("ru"));
+            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
             mDateTextView.setText(sdf.format(mBook.getDate()));
 
             mReadedCheckBox.setChecked(mBook.isReaded());
