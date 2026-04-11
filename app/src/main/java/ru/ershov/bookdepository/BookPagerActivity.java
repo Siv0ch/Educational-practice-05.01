@@ -5,16 +5,16 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
-import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import java.util.List;
 import java.util.UUID;
 
-public class BookPagerActivity extends FragmentActivity {
+public class BookPagerActivity extends AppCompatActivity {
 
     private static final String EXTRA_BOOK_ID = "ru.ershov.bookdepository.book_id";
 
@@ -32,14 +32,20 @@ public class BookPagerActivity extends FragmentActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_book_pager);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         UUID bookId = (UUID) getIntent().getSerializableExtra(EXTRA_BOOK_ID);
 
         mViewPager = findViewById(R.id.activity_book_pager_view_pager);
         mBooks = BookLab.get(this).getBooks();
 
-        FragmentManager fragmentManager = getSupportFragmentManager();
         mViewPager.setAdapter(new FragmentStatePagerAdapter(
-                fragmentManager,
+                getSupportFragmentManager(),
                 FragmentStatePagerAdapter.BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT
         ) {
             @NonNull
@@ -65,5 +71,11 @@ public class BookPagerActivity extends FragmentActivity {
                 break;
             }
         }
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        getOnBackPressedDispatcher().onBackPressed();
+        return true;
     }
 }

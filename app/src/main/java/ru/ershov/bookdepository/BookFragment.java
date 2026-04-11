@@ -6,6 +6,9 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -46,6 +49,8 @@ public class BookFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setHasOptionsMenu(true);
+
         UUID bookId = (UUID) requireArguments().getSerializable(ARG_BOOK_ID);
         mBook = BookLab.get(requireActivity()).getBook(bookId);
     }
@@ -59,9 +64,11 @@ public class BookFragment extends Fragment {
         mDateButton = v.findViewById(R.id.book_date);
         mReadedCheckBox = v.findViewById(R.id.book_readed);
 
-        mTitleField.setText(mBook.getTitle());
-        updateDate();
-        mReadedCheckBox.setChecked(mBook.isReaded());
+        if (mBook != null) {
+            mTitleField.setText(mBook.getTitle());
+            updateDate();
+            mReadedCheckBox.setChecked(mBook.isReaded());
+        }
 
         mTitleField.addTextChangedListener(new TextWatcher() {
             @Override
@@ -70,7 +77,9 @@ public class BookFragment extends Fragment {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                mBook.setTitle(s.toString());
+                if (mBook != null) {
+                    mBook.setTitle(s.toString());
+                }
             }
 
             @Override
@@ -79,6 +88,10 @@ public class BookFragment extends Fragment {
         });
 
         mDateButton.setOnClickListener(v1 -> {
+            if (mBook == null) {
+                return;
+            }
+
             FragmentManager manager = getParentFragmentManager();
             DatePickerFragment dialog = DatePickerFragment.newInstance(mBook.getDate());
             dialog.setTargetFragment(BookFragment.this, REQUEST_DATE);
@@ -88,11 +101,32 @@ public class BookFragment extends Fragment {
         mReadedCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                mBook.setReaded(isChecked);
+                if (mBook != null) {
+                    mBook.setReaded(isChecked);
+                }
             }
         });
 
         return v;
+    }
+
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+        super.onCreateOptionsMenu(menu, inflater);
+        inflater.inflate(R.menu.fragment_book, menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.menu_item_delete_book) {
+            if (mBook != null) {
+                BookLab.get(requireActivity()).removeBook(mBook);
+            }
+            requireActivity().finish();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
@@ -105,12 +139,18 @@ public class BookFragment extends Fragment {
 
         if (requestCode == REQUEST_DATE) {
             Date date = (Date) data.getSerializableExtra(DatePickerFragment.EXTRA_DATE);
-            mBook.setDate(date);
-            updateDate();
+            if (mBook != null && date != null) {
+                mBook.setDate(date);
+                updateDate();
+            }
         }
     }
 
     private void updateDate() {
+        if (mBook == null) {
+            return;
+        }
+
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
         mDateButton.setText(sdf.format(mBook.getDate()));
     }

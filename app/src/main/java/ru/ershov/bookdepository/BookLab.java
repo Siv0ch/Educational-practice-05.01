@@ -47,4 +47,12 @@ public class BookLab {
         }
         return null;
     }
+
+    public void addBook(Book book) {
+        mBooks.add(book);
+    }
+
+    public void removeBook(Book book) {
+        mBooks.remove(book);
+    }
 }
