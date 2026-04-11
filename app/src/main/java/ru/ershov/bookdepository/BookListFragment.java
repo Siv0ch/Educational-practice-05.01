@@ -83,7 +83,7 @@ public class BookListFragment extends Fragment {
 
         @Override
         public void onClick(View v) {
-            Intent intent = BookActivity.newIntent(requireActivity(), mBook.getId());
+            Intent intent = BookPagerActivity.newIntent(requireActivity(), mBook.getId());
             startActivity(intent);
         }
     }
