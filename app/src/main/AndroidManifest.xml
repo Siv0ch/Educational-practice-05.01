@@ -20,7 +20,13 @@
 
         <activity
             android:name=".BookActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:parentActivityName=".BookListActivity" />
+
+        <activity
+            android:name=".BookPagerActivity"
+            android:exported="false"
+            android:parentActivityName=".BookListActivity" />
 
     </application>
 

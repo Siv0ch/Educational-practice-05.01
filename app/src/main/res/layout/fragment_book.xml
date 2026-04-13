@@ -26,7 +26,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Дата добавления:"
+        android:text="@string/book_date_label"
         android:textSize="14sp"
         android:textColor="@color/secondaryText" />
 
@@ -42,7 +42,7 @@
         android:id="@+id/book_readed"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Прочитано"
+        android:text="@string/book_readed_label"
         android:textSize="16sp"
         android:textColor="@color/primaryText" />
 

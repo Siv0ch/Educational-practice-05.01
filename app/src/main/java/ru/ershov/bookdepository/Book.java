@@ -10,7 +10,11 @@ public class Book {
     private boolean mReaded;
 
     public Book() {
-        mId = UUID.randomUUID();
+        this(UUID.randomUUID());
+    }
+
+    public Book(UUID id) {
+        mId = id;
         mTitle = "";
         mDate = new Date();
         mReaded = false;

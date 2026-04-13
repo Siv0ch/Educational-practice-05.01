@@ -2,4 +2,19 @@
     <string name="app_name">BookDepository</string>
     <string name="book_title_hint">Введите название книги</string>
     <string name="book_screen_title">Карточка книги</string>
+    <string name="book_readed_label">Прочитана?</string>
+    <string name="book_date_label">Дата начала прочтения:</string>
+    <string name="date_picker_title">Дата начала прочтения:</string>
+    <string name="new_book">Новая книга</string>
+    <string name="show_subtitle">Показать подзаголовок</string>
+    <string name="hide_subtitle">Скрыть подзаголовок</string>
+    <string name="delete_book">Удалить книгу</string>
+    <string name="empty_books_message">Нет книг. Нажмите +, чтобы добавить</string>
+
+    <plurals name="subtitle_plural">
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книги</item>
+        <item quantity="many">%1$d книг</item>
+        <item quantity="other">%1$d книг</item>
+    </plurals>
 </resources>
