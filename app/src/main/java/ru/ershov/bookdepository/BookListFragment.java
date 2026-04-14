@@ -1,6 +1,7 @@
 package ru.ershov.bookdepository;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -10,6 +11,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -90,6 +92,11 @@ public class BookListFragment extends Fragment {
             return true;
         }
 
+        if (item.getItemId() == R.id.menu_item_share_book_list) {
+            shareBookList();
+            return true;
+        }
+
         if (item.getItemId() == R.id.menu_item_show_subtitle) {
             mSubtitleVisible = !mSubtitleVisible;
             requireActivity().invalidateOptionsMenu();
@@ -140,6 +147,42 @@ public class BookListFragment extends Fragment {
         }
     }
 
+    private void shareBookList() {
+        List<Book> books = BookLab.get(requireActivity()).getBooks();
+        StringBuilder builder = new StringBuilder();
+
+        for (int i = 0; i < books.size(); i++) {
+            Book book = books.get(i);
+            String title = book.getTitle();
+            if (title == null || title.trim().isEmpty()) {
+                title = getString(R.string.untitled_book);
+            }
+
+            String status = book.isReaded()
+                    ? getString(R.string.book_report_readed)
+                    : getString(R.string.book_report_unreaded);
+
+            builder.append(getString(R.string.book_list_item, i + 1, title.trim(), status));
+            if (i < books.size() - 1) {
+                builder.append("\n");
+            }
+        }
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.book_list_share_subject));
+        intent.putExtra(Intent.EXTRA_TEXT, builder.toString());
+
+        PackageManager packageManager = requireActivity().getPackageManager();
+        if (intent.resolveActivity(packageManager) != null) {
+            Intent chooserIntent = Intent.createChooser(intent,
+                    getString(R.string.book_list_share_title));
+            startActivity(chooserIntent);
+        } else {
+            Toast.makeText(getActivity(), R.string.no_share_apps, Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private class BookHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private Book mBook;
         private final TextView mTitleTextView;
@@ -158,7 +201,11 @@ public class BookListFragment extends Fragment {
 
         void bind(Book book) {
             mBook = book;
-            mTitleTextView.setText(mBook.getTitle());
+            String title = mBook.getTitle();
+            if (title == null || title.trim().isEmpty()) {
+                title = getString(R.string.untitled_book);
+            }
+            mTitleTextView.setText(title);
 
             SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
             mDateTextView.setText(sdf.format(mBook.getDate()));

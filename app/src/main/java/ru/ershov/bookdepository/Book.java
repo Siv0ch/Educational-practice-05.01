@@ -8,6 +8,7 @@ public class Book {
     private String mTitle;
     private Date mDate;
     private boolean mReaded;
+    private String mCoverUri;
 
     public Book() {
         this(UUID.randomUUID());
@@ -18,6 +19,7 @@ public class Book {
         mTitle = "";
         mDate = new Date();
         mReaded = false;
+        mCoverUri = null;
     }
 
     public UUID getId() {
@@ -46,5 +48,17 @@ public class Book {
 
     public void setReaded(boolean readed) {
         mReaded = readed;
+    }
+
+    public String getCoverUri() {
+        return mCoverUri;
+    }
+
+    public void setCoverUri(String coverUri) {
+        mCoverUri = coverUri;
+    }
+
+    public boolean hasCover() {
+        return mCoverUri != null && !mCoverUri.trim().isEmpty();
     }
 }

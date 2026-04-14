@@ -116,6 +116,7 @@ public class BookLab {
         values.put(BookTable.Cols.TITLE, book.getTitle());
         values.put(BookTable.Cols.DATE, book.getDate().getTime());
         values.put(BookTable.Cols.READED, book.isReaded() ? 1 : 0);
+        values.put(BookTable.Cols.COVER_URI, book.getCoverUri());
         return values;
     }
 }

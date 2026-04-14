@@ -12,6 +12,7 @@ public final class BookDbSchema {
             public static final String TITLE = "title";
             public static final String DATE = "date";
             public static final String READED = "readed";
+            public static final String COVER_URI = "cover_uri";
 
             private Cols() {
             }

@@ -11,6 +11,30 @@
     <string name="delete_book">Удалить книгу</string>
     <string name="empty_books_message">Нет книг. Нажмите +, чтобы добавить</string>
 
+    <string name="book_report_text">Отправить отчёт о прочтении</string>
+    <string name="book_report">%1$s\nКнига была запланирована к прочтению %2$s и %3$s</string>
+    <string name="book_report_readed">Книга прочитана</string>
+    <string name="book_report_unreaded">Книга не прочитана</string>
+    <string name="book_report_subject">BookDepository: отчёт о прочтении</string>
+    <string name="send_report">Отправить отчёт о прочтении через</string>
+    <string name="no_share_apps">Нет приложений для отправки сообщений</string>
+
+    <string name="open_in_browser">Открыть книгу в браузере</string>
+    <string name="no_browser_apps">Нет приложений для открытия браузера</string>
+
+    <string name="choose_cover">Выбрать обложку</string>
+    <string name="cover_preview">Предпросмотр обложки</string>
+    <string name="cover_selected">Обложка выбрана</string>
+    <string name="cover_not_selected">Обложка пока не выбрана</string>
+    <string name="no_gallery_apps">Нет приложений для выбора изображения</string>
+
+
+    <string name="share_book_list">Поделиться списком</string>
+    <string name="book_list_share_subject">BookDepository: список книг</string>
+    <string name="book_list_share_title">Отправить список книг через</string>
+    <string name="book_list_item">%1$d. %2$s — %3$s</string>
+    <string name="untitled_book">Без названия</string>
+
     <plurals name="subtitle_plural">
         <item quantity="one">%1$d книга</item>
         <item quantity="few">%1$d книги</item>

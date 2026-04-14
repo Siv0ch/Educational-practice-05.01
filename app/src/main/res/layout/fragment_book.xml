@@ -1,49 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
     android:background="@color/screenBackground">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Название книги:"
-        android:textSize="14sp"
-        android:textColor="@color/secondaryText" />
-
-    <EditText
-        android:id="@+id/book_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/book_title_hint"
-        android:inputType="textCapSentences"
-        android:textSize="18sp"
-        android:textColor="@color/primaryText"
-        android:layout_marginBottom="16dp" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/book_date_label"
-        android:textSize="14sp"
-        android:textColor="@color/secondaryText" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Название книги:"
+            android:textColor="@color/secondaryText"
+            android:textSize="14sp" />
 
-    <Button
-        android:id="@+id/book_date"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:textColor="@color/white"
-        android:backgroundTint="@color/accentColor" />
+        <EditText
+            android:id="@+id/book_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="@string/book_title_hint"
+            android:inputType="textCapSentences"
+            android:textColor="@color/primaryText"
+            android:textSize="18sp" />
 
-    <CheckBox
-        android:id="@+id/book_readed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/book_readed_label"
-        android:textSize="16sp"
-        android:textColor="@color/primaryText" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/book_date_label"
+            android:textColor="@color/secondaryText"
+            android:textSize="14sp" />
 
-</LinearLayout>
+        <Button
+            android:id="@+id/book_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/accentColor"
+            android:textColor="@color/white" />
+
+        <CheckBox
+            android:id="@+id/book_readed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/book_readed_label"
+            android:textColor="@color/primaryText"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/book_report"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:drawableLeft="@android:drawable/ic_menu_send"
+            android:padding="12dp"
+            android:text="@string/book_report_text" />
+
+        <Button
+            android:id="@+id/book_open_in_browser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:drawableLeft="@android:drawable/ic_menu_search"
+            android:padding="12dp"
+            android:text="@string/open_in_browser" />
+
+        <Button
+            android:id="@+id/book_choose_cover"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:drawableLeft="@android:drawable/ic_menu_gallery"
+            android:padding="12dp"
+            android:text="@string/choose_cover" />
+
+        <TextView
+            android:id="@+id/book_cover_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="@string/cover_not_selected"
+            android:textColor="@color/secondaryText"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/book_cover_preview"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginBottom="12dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/cover_preview"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</ScrollView>

@@ -9,7 +9,7 @@ import androidx.annotation.Nullable;
 import ru.ershov.bookdepository.database.BookDbSchema.BookTable;
 
 public class BookBaseHelper extends SQLiteOpenHelper {
-    private static final int VERSION = 1;
+    private static final int VERSION = 2;
     private static final String DATABASE_NAME = "bookBase.db";
 
     public BookBaseHelper(@Nullable Context context) {
@@ -23,11 +23,16 @@ public class BookBaseHelper extends SQLiteOpenHelper {
                 BookTable.Cols.UUID + " text, " +
                 BookTable.Cols.TITLE + " text, " +
                 BookTable.Cols.DATE + " integer, " +
-                BookTable.Cols.READED + " integer" +
+                BookTable.Cols.READED + " integer, " +
+                BookTable.Cols.COVER_URI + " text" +
                 ")");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (oldVersion < 2) {
+            db.execSQL("alter table " + BookTable.NAME +
+                    " add column " + BookTable.Cols.COVER_URI + " text");
+        }
     }
 }
