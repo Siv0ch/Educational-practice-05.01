@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">BookDepository</string>
+    <string name="book_title_label">Название книги</string>
     <string name="book_title_hint">Введите название книги</string>
     <string name="book_screen_title">Карточка книги</string>
     <string name="book_readed_label">Прочитана?</string>
@@ -22,18 +23,22 @@
     <string name="open_in_browser">Открыть книгу в браузере</string>
     <string name="no_browser_apps">Нет приложений для открытия браузера</string>
 
-    <string name="choose_cover">Выбрать обложку</string>
+    <string name="choose_cover">Выбрать фото из галереи</string>
     <string name="cover_preview">Предпросмотр обложки</string>
-    <string name="cover_selected">Обложка выбрана</string>
-    <string name="cover_not_selected">Обложка пока не выбрана</string>
     <string name="no_gallery_apps">Нет приложений для выбора изображения</string>
-
 
     <string name="share_book_list">Поделиться списком</string>
     <string name="book_list_share_subject">BookDepository: список книг</string>
     <string name="book_list_share_title">Отправить список книг через</string>
     <string name="book_list_item">%1$d. %2$s — %3$s</string>
     <string name="untitled_book">Без названия</string>
+
+    <string name="take_photo">Сделать фото</string>
+    <string name="photo_hint">Нажмите на значок камеры, чтобы сделать фото, или выберите изображение из галереи. Нажмите на миниатюру для увеличения.</string>
+    <string name="no_camera_apps">Нет доступного приложения камеры</string>
+    <string name="camera_permission_required">Для добавления фото требуется разрешение на камеру</string>
+    <string name="camera_file_error">Не удалось подготовить файл для фотографии</string>
+    <string name="no_photo_selected">Фотография ещё не выбрана</string>
 
     <plurals name="subtitle_plural">
         <item quantity="one">%1$d книга</item>

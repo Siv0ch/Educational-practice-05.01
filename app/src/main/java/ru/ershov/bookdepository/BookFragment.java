@@ -1,8 +1,11 @@
 package ru.ershov.bookdepository;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -15,11 +18,12 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -29,28 +33,33 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
+
+import ru.ershov.bookdepository.BuildConfig;
 
 public class BookFragment extends Fragment {
 
     private static final String ARG_BOOK_ID = "book_id";
     private static final String DIALOG_DATE = "DialogDate";
+    private static final String DIALOG_PHOTO = "DialogPhoto";
     private static final int REQUEST_DATE = 0;
     private static final int REQUEST_COVER = 1;
+    private static final int REQUEST_PHOTO = 2;
+    private static final int REQUEST_CAMERA_PERMISSION = 3;
 
     private Book mBook;
+    private File mPhotoFile;
+
     private EditText mTitleField;
     private Button mDateButton;
     private CheckBox mReadedCheckBox;
     private Button mReportButton;
     private Button mOpenInBrowserButton;
     private Button mChooseCoverButton;
-    private TextView mCoverStatusTextView;
-    private ImageView mCoverPreviewImageView;
+    private ImageButton mPhotoButton;
+    private ImageView mPhotoView;
 
     public static BookFragment newInstance(UUID bookId) {
         Bundle args = new Bundle();
@@ -68,6 +77,9 @@ public class BookFragment extends Fragment {
 
         UUID bookId = (UUID) requireArguments().getSerializable(ARG_BOOK_ID);
         mBook = BookLab.get(requireActivity()).getBook(bookId);
+        if (mBook != null) {
+            mPhotoFile = BookLab.get(requireActivity()).getPhotoFile(mBook);
+        }
     }
 
     @Override
@@ -89,14 +101,13 @@ public class BookFragment extends Fragment {
         mReportButton = v.findViewById(R.id.book_report);
         mOpenInBrowserButton = v.findViewById(R.id.book_open_in_browser);
         mChooseCoverButton = v.findViewById(R.id.book_choose_cover);
-        mCoverStatusTextView = v.findViewById(R.id.book_cover_status);
-        mCoverPreviewImageView = v.findViewById(R.id.book_cover_preview);
+        mPhotoButton = v.findViewById(R.id.book_camera);
+        mPhotoView = v.findViewById(R.id.book_photo);
 
         if (mBook != null) {
             mTitleField.setText(mBook.getTitle());
             updateDate();
             mReadedCheckBox.setChecked(mBook.isReaded());
-            updateCoverPreview();
         }
 
         mTitleField.addTextChangedListener(new TextWatcher() {
@@ -137,6 +148,10 @@ public class BookFragment extends Fragment {
         mOpenInBrowserButton.setOnClickListener(v13 -> openBookInBrowser());
         mChooseCoverButton.setOnClickListener(v14 -> pickCoverImage());
 
+        mPhotoView.setOnClickListener(v15 -> showEnlargedPhoto());
+        setupCameraButton();
+        updatePhotoView();
+
         return v;
     }
 
@@ -163,53 +178,48 @@ public class BookFragment extends Fragment {
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode != Activity.RESULT_OK || data == null) {
+        if (resultCode != Activity.RESULT_OK) {
             return;
         }
 
         if (requestCode == REQUEST_DATE) {
+            if (data == null) {
+                return;
+            }
             Date date = (Date) data.getSerializableExtra(DatePickerFragment.EXTRA_DATE);
             if (mBook != null && date != null) {
                 mBook.setDate(date);
                 updateDate();
             }
         } else if (requestCode == REQUEST_COVER) {
-            Uri selectedImageUri = data.getData();
-            if (mBook != null && selectedImageUri != null) {
-                String savedImagePath = saveImageToAppStorage(selectedImageUri);
-                if (savedImagePath != null) {
-                    mBook.setCoverUri(savedImagePath);
-                    updateCoverPreview();
-                    Toast.makeText(getActivity(), "Обложка сохранена", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(getActivity(), "Не удалось сохранить обложку", Toast.LENGTH_SHORT).show();
-                }
+            if (data == null) {
+                return;
             }
+            Uri coverUri = data.getData();
+            if (mBook != null && coverUri != null) {
+                mBook.setCoverUri(coverUri.toString());
+                updatePhotoView();
+            }
+        } else if (requestCode == REQUEST_PHOTO) {
+            revokeCameraUriPermission();
+            if (mBook != null) {
+                mBook.setCoverUri(null);
+            }
+            updatePhotoView();
         }
     }
 
-    private String saveImageToAppStorage(Uri sourceUri) {
-        try {
-            String fileName = "cover_" + System.currentTimeMillis() + ".jpg";
-            File destinationFile = new File(requireActivity().getFilesDir(), fileName);
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-            InputStream inputStream = requireActivity().getContentResolver().openInputStream(sourceUri);
-            FileOutputStream outputStream = new FileOutputStream(destinationFile);
-
-            byte[] buffer = new byte[4096];
-            int bytesRead;
-            while ((bytesRead = inputStream.read(buffer)) != -1) {
-                outputStream.write(buffer, 0, bytesRead);
+        if (requestCode == REQUEST_CAMERA_PERMISSION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                launchCamera();
+            } else {
+                Toast.makeText(getActivity(), R.string.camera_permission_required, Toast.LENGTH_SHORT).show();
             }
-
-            inputStream.close();
-            outputStream.close();
-
-            return destinationFile.getAbsolutePath();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            return null;
         }
     }
 
@@ -221,6 +231,134 @@ public class BookFragment extends Fragment {
         String dateString = android.text.format.DateFormat.getDateFormat(requireActivity())
                 .format(mBook.getDate());
         mDateButton.setText(dateString);
+    }
+
+    private void setupCameraButton() {
+        Intent captureImage = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        PackageManager packageManager = requireActivity().getPackageManager();
+        boolean canTakePhoto = mPhotoFile != null && captureImage.resolveActivity(packageManager) != null;
+        mPhotoButton.setEnabled(canTakePhoto);
+
+        mPhotoButton.setOnClickListener(v -> {
+            if (!canTakePhoto) {
+                Toast.makeText(getActivity(), R.string.no_camera_apps, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (requireActivity().checkSelfPermission(Manifest.permission.CAMERA)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.CAMERA}, REQUEST_CAMERA_PERMISSION);
+            } else {
+                launchCamera();
+            }
+        });
+    }
+
+    private void launchCamera() {
+        if (mPhotoFile == null) {
+            Toast.makeText(getActivity(), R.string.camera_file_error, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Uri uri = getPhotoFileUri();
+        Intent captureImage = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        captureImage.putExtra(MediaStore.EXTRA_OUTPUT, uri);
+
+        PackageManager packageManager = requireActivity().getPackageManager();
+        List<ResolveInfo> cameraActivities = packageManager.queryIntentActivities(
+                captureImage,
+                PackageManager.MATCH_DEFAULT_ONLY
+        );
+
+        for (ResolveInfo activity : cameraActivities) {
+            requireActivity().grantUriPermission(
+                    activity.activityInfo.packageName,
+                    uri,
+                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION
+            );
+        }
+
+        startActivityForResult(captureImage, REQUEST_PHOTO);
+    }
+
+    private void revokeCameraUriPermission() {
+        if (mPhotoFile == null) {
+            return;
+        }
+
+        Uri uri = getPhotoFileUri();
+        requireActivity().revokeUriPermission(
+                uri,
+                Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION
+        );
+    }
+
+    private Uri getPhotoFileUri() {
+        return FileProvider.getUriForFile(
+                requireActivity(),
+                BuildConfig.APPLICATION_ID + ".provider",
+                mPhotoFile
+        );
+    }
+
+    private void pickCoverImage() {
+        Intent pickIntent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        pickIntent.setType("image/*");
+
+        PackageManager packageManager = requireActivity().getPackageManager();
+        if (pickIntent.resolveActivity(packageManager) != null) {
+            startActivityForResult(pickIntent, REQUEST_COVER);
+        } else {
+            Toast.makeText(getActivity(), R.string.no_gallery_apps, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void updatePhotoView() {
+        if (mBook != null && mBook.hasCover()) {
+            mPhotoView.setImageURI(Uri.parse(mBook.getCoverUri()));
+            return;
+        }
+
+        if (mPhotoFile == null || !mPhotoFile.exists()) {
+            mPhotoView.setImageDrawable(null);
+            return;
+        }
+
+        int width = mPhotoView.getWidth();
+        int height = mPhotoView.getHeight();
+        if (width <= 0 || height <= 0) {
+            ViewTreeObserver observer = mPhotoView.getViewTreeObserver();
+            observer.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    if (mPhotoView.getWidth() > 0 && mPhotoView.getHeight() > 0) {
+                        mPhotoView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                        updatePhotoView();
+                    }
+                }
+            });
+            return;
+        }
+
+        Bitmap bitmap = PictureUtils.getScaledBitmap(mPhotoFile.getPath(), width, height);
+        mPhotoView.setImageBitmap(bitmap);
+    }
+
+    private void showEnlargedPhoto() {
+        String photoPath = null;
+        String coverUri = null;
+
+        if (mBook != null && mBook.hasCover()) {
+            coverUri = mBook.getCoverUri();
+        } else if (mPhotoFile != null && mPhotoFile.exists()) {
+            photoPath = mPhotoFile.getPath();
+        } else {
+            Toast.makeText(getActivity(), R.string.no_photo_selected, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        PhotoDialogFragment dialog = PhotoDialogFragment.newInstance(photoPath, coverUri);
+        dialog.show(getParentFragmentManager(), DIALOG_PHOTO);
     }
 
     private String getBookReport() {
@@ -253,10 +391,10 @@ public class BookFragment extends Fragment {
         intent.putExtra(Intent.EXTRA_TEXT, getBookReport());
         intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.book_report_subject));
 
-        if (mBook.hasCover()) {
-            Uri coverUri = Uri.parse(mBook.getCoverUri());
+        Uri imageUri = getCurrentShareableImageUri();
+        if (imageUri != null) {
             intent.setType("image/*");
-            intent.putExtra(Intent.EXTRA_STREAM, coverUri);
+            intent.putExtra(Intent.EXTRA_STREAM, imageUri);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         } else {
             intent.setType("text/plain");
@@ -269,6 +407,23 @@ public class BookFragment extends Fragment {
         } else {
             Toast.makeText(getActivity(), R.string.no_share_apps, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Nullable
+    private Uri getCurrentShareableImageUri() {
+        if (mBook != null && mBook.hasCover()) {
+            return Uri.parse(mBook.getCoverUri());
+        }
+
+        if (mPhotoFile != null && mPhotoFile.exists()) {
+            return FileProvider.getUriForFile(
+                    requireActivity(),
+                    BuildConfig.APPLICATION_ID + ".provider",
+                    mPhotoFile
+            );
+        }
+
+        return null;
     }
 
     private void openBookInBrowser() {
@@ -284,45 +439,6 @@ public class BookFragment extends Fragment {
             startActivity(intent);
         } else {
             Toast.makeText(getActivity(), R.string.no_browser_apps, Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void pickCoverImage() {
-        Intent pickIntent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        pickIntent.setType("image/*");
-
-        PackageManager packageManager = requireActivity().getPackageManager();
-        if (pickIntent.resolveActivity(packageManager) != null) {
-            startActivityForResult(pickIntent, REQUEST_COVER);
-        } else {
-            Toast.makeText(getActivity(), R.string.no_gallery_apps, Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void updateCoverPreview() {
-        if (mBook == null || !mBook.hasCover()) {
-            mCoverPreviewImageView.setImageDrawable(null);
-            mCoverPreviewImageView.setVisibility(View.GONE);
-            mCoverStatusTextView.setText(R.string.cover_not_selected);
-            return;
-        }
-
-        String coverPath = mBook.getCoverUri();
-        File coverFile = new File(coverPath);
-
-        if (coverFile.exists()) {
-            Uri coverUri = FileProvider.getUriForFile(
-                    requireActivity(),
-                    requireActivity().getPackageName() + ".fileprovider",
-                    coverFile
-            );
-            mCoverPreviewImageView.setImageURI(coverUri);
-            mCoverPreviewImageView.setVisibility(View.VISIBLE);
-            mCoverStatusTextView.setText(R.string.cover_selected);
-        } else {
-            mCoverPreviewImageView.setImageResource(android.R.drawable.ic_menu_gallery);
-            mCoverPreviewImageView.setVisibility(View.VISIBLE);
-            mCoverStatusTextView.setText(R.string.cover_selected);
         }
     }
 

@@ -4,7 +4,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.Environment;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -59,6 +61,12 @@ public class BookLab {
                 BookTable.Cols.UUID + " = ?",
                 new String[]{uuidString}
         );
+
+        File photoFile = getPhotoFile(book);
+        if (photoFile != null && photoFile.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            photoFile.delete();
+        }
     }
 
     public List<Book> getBooks() {
@@ -94,6 +102,14 @@ public class BookLab {
         } finally {
             cursor.close();
         }
+    }
+
+    public File getPhotoFile(Book book) {
+        File externalFilesDir = mContext.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (externalFilesDir == null) {
+            return null;
+        }
+        return new File(externalFilesDir, book.getPhotoFilename());
     }
 
     private BookCursorWrapper queryBooks(String whereClause, String[] whereArgs) {

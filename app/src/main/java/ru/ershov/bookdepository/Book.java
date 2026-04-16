@@ -61,4 +61,8 @@ public class Book {
     public boolean hasCover() {
         return mCoverUri != null && !mCoverUri.trim().isEmpty();
     }
+
+    public String getPhotoFilename() {
+        return "IMG_" + mId.toString() + ".jpg";
+    }
 }
