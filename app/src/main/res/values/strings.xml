@@ -46,4 +46,75 @@
         <item quantity="many">%1$d книг</item>
         <item quantity="other">%1$d книг</item>
     </plurals>
+
+    <string name="background_demo">Фоновые задачи</string>
+    <string name="notification_demo">Уведомления</string>
+
+    <string name="background_screen_title">Фоновые задачи</string>
+    <string name="background_title">Фоновые задачи в Android</string>
+    <string name="timer_section_title">Таймер (Handler)</string>
+    <string name="timer_default">0 секунд</string>
+    <string name="start_timer">Запустить таймер</string>
+    <string name="stop_timer">Остановить таймер</string>
+    <string name="loading_section_title">Фоновая загрузка (AsyncTask)</string>
+    <string name="progress_default">Прогресс: 0%</string>
+    <string name="start_loading">Загрузить данные</string>
+    <string name="cancel_loading">Отменить загрузку</string>
+    <string name="parallel_section_title">Параллельные задачи</string>
+    <string name="start_parallel_tasks">Запустить 3 задачи</string>
+    <string name="simulate_errors">Эмулировать случайную ошибку сети</string>
+    <string name="loading_started">Начинаем загрузку...</string>
+    <string name="loading_interrupted">Загрузка прервана</string>
+    <string name="loading_complete">Загрузка завершена! Загружено %1$d элементов</string>
+    <string name="loading_error">Ошибка сети на шаге %1$d из %2$d</string>
+    <string name="timer_seconds">%1$d секунд</string>
+    <string name="progress_template">Прогресс: %1$d%% (%2$d/%3$d)</string>
+    <string name="parallel_progress">Задача %1$d: %2$d%%</string>
+    <string name="parallel_complete">Задача %1$d завершена</string>
+    <string name="parallel_error">Задача %1$d завершилась с ошибкой</string>
+    <string name="parallel_cancelled">Задача %1$d остановлена</string>
+
+    <string name="notification_screen_title">Уведомления</string>
+    <string name="notification_title">Уведомления в Android</string>
+    <string name="simple_notification_button">Простое уведомление</string>
+    <string name="action_notification_button">Уведомление с действиями</string>
+    <string name="progress_notification_button">Уведомление с прогрессом</string>
+    <string name="big_text_notification_button">Уведомление с большим текстом</string>
+    <string name="big_picture_notification_button">Уведомление с изображением</string>
+    <string name="grouped_notification_button">Группировка уведомлений</string>
+    <string name="enable_periodic_notification_button">Включить периодические уведомления</string>
+    <string name="disable_periodic_notification_button">Выключить периодические уведомления</string>
+    <string name="cancel_notification_button">Отменить уведомления</string>
+    <string name="notification_channel_name">Демонстрационный канал</string>
+    <string name="notification_channel_description">Канал для демонстрации уведомлений</string>
+    <string name="simple_notification_title">Простое уведомление</string>
+    <string name="simple_notification_text">Это пример простого уведомления</string>
+    <string name="action_notification_title">Уведомление с действиями</string>
+    <string name="action_notification_text">Выберите действие</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_done_toast">Вы выбрали действие: %1$s</string>
+    <string name="progress_notification_title">Загрузка файла</string>
+    <string name="progress_notification_text">Идёт загрузка...</string>
+    <string name="progress_notification_percent">Загружено %1$d%%</string>
+    <string name="progress_complete_title">Загрузка завершена</string>
+    <string name="progress_complete_text">Файл успешно загружен</string>
+    <string name="big_text_notification_title">Уведомление с большим текстом</string>
+    <string name="big_text_notification_short">Разверните уведомление, чтобы увидеть весь текст</string>
+    <string name="big_text_full">Это очень длинный текст уведомления. Обычное уведомление показывает только первую строку, но если использовать BigTextStyle, можно показать весь текст. Пользователь может развернуть уведомление, чтобы увидеть полное содержимое. Это полезно для отображения подробных сообщений, логов или ошибок.</string>
+    <string name="big_text_expanded_title">Большое уведомление</string>
+    <string name="big_text_summary">Дополнительная информация</string>
+    <string name="big_picture_title">Уведомление с изображением</string>
+    <string name="big_picture_text">Откройте уведомление, чтобы увидеть картинку</string>
+    <string name="big_picture_summary">Вам пришел +1 Биткоин</string>
+    <string name="group_summary_title">Новые уведомления</string>
+    <string name="group_summary_text">У вас 3 новых сообщения</string>
+    <string name="group_item_title">Уведомление %1$d</string>
+    <string name="group_item_text">Содержимое уведомления %1$d</string>
+    <string name="periodic_enabled">Периодические уведомления включены</string>
+    <string name="periodic_disabled">Периодические уведомления выключены</string>
+    <string name="periodic_notification_title">Плановое уведомление</string>
+    <string name="periodic_notification_text">Пришло время проверить приложение</string>
+    <string name="notifications_permission_needed">Разрешите отправку уведомлений для демонстрации</string>
+
 </resources>

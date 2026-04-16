@@ -37,8 +37,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
-import ru.ershov.bookdepository.BuildConfig;
-
 public class BookFragment extends Fragment {
 
     private static final String ARG_BOOK_ID = "book_id";

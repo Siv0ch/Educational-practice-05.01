@@ -97,6 +97,16 @@ public class BookListFragment extends Fragment {
             return true;
         }
 
+        if (item.getItemId() == R.id.menu_item_background_demo) {
+            startActivity(new Intent(requireActivity(), BackgroundDemoActivity.class));
+            return true;
+        }
+
+        if (item.getItemId() == R.id.menu_item_notification_demo) {
+            startActivity(new Intent(requireActivity(), NotificationDemoActivity.class));
+            return true;
+        }
+
         if (item.getItemId() == R.id.menu_item_show_subtitle) {
             mSubtitleVisible = !mSubtitleVisible;
             requireActivity().invalidateOptionsMenu();

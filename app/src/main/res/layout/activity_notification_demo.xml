@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/screenBackground">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/accentColor"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:titleTextColor="@color/white"
+        app:subtitleTextColor="@color/white"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/notification_title"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp" />
+
+            <Button
+                android:id="@+id/simple_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/simple_notification_button" />
+
+            <Button
+                android:id="@+id/action_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/progress_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/progress_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/big_text_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/big_text_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/big_picture_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/big_picture_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/grouped_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/grouped_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/enable_periodic_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/enable_periodic_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/disable_periodic_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/disable_periodic_notification_button"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/cancel_notification_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel_notification_button"
+                android:backgroundTint="@android:color/holo_red_dark"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

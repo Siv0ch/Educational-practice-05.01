@@ -6,6 +6,7 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -44,6 +45,20 @@
             android:exported="false"
             android:parentActivityName=".BookListActivity" />
 
+    
+        <activity
+            android:name=".BackgroundDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".BookListActivity" />
+
+        <activity
+            android:name=".NotificationDemoActivity"
+            android:exported="false"
+            android:parentActivityName=".BookListActivity" />
+
+        <receiver
+            android:name=".NotificationPublisherReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>

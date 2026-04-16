@@ -17,4 +17,14 @@
         android:id="@+id/menu_item_show_subtitle"
         android:title="@string/show_subtitle"
         app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_item_background_demo"
+        android:title="@string/background_demo"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_item_notification_demo"
+        android:title="@string/notification_demo"
+        app:showAsAction="never" />
 </menu>
